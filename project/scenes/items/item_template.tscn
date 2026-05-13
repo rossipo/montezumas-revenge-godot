@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dd6hrepgwgerg"]
+
+[ext_resource type="Script" uid="uid://ba05d8cxyje1b" path="res://scripts/item.gd" id="1_jab6u"]
+[ext_resource type="Texture2D" uid="uid://di6kuyxcdac4m" path="res://tiles_mobs_items.png" id="2_0ych0"]
+
+[node name="Item" type="Area2D" unique_id=1030951642]
+collision_layer = 256
+script = ExtResource("1_jab6u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1272846617]
+texture = ExtResource("2_0ych0")
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 21)
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1638699606]

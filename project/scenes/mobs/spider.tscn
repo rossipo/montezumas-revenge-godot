@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://vf36ngko1vgw"]
+
+[ext_resource type="PackedScene" uid="uid://dqn271erssedt" path="res://scenes/mobs/mob_template.tscn" id="1_6lnsr"]
+[ext_resource type="Texture2D" uid="uid://di6kuyxcdac4m" path="res://tiles_mobs_items.png" id="2_hb6b4"]
+[ext_resource type="Script" uid="uid://bxe5y7mx2321i" path="res://scripts/spider.gd" id="2_v4g4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb6b4"]
+size = Vector2(13, 7)
+
+[sub_resource type="Animation" id="Animation_v4g4y"]
+length = 0.24000199
+loop_mode = 1
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 42, 24, 21), Rect2(24, 42, 24, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, -2.5), Vector2(-3.0559022e-10, -2.5)]
+}
+
+[sub_resource type="Animation" id="Animation_hb6b4"]
+resource_name = "moving"
+length = 0.24000199
+loop_mode = 1
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 42, 24, 21), Rect2(24, 42, 24, 21)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v4g4y"]
+_data = {
+&"RESET": SubResource("Animation_v4g4y"),
+&"moving": SubResource("Animation_hb6b4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4g4y"]
+size = Vector2(1, 1)
+
+[node name="Spider" unique_id=833681604 instance=ExtResource("1_6lnsr")]
+script = ExtResource("2_v4g4y")
+initial_dir_x = -1.0
+speed = 49.99999999999985
+default_modulation = Color(1, 1, 1, 1)
+
+[node name="Shape" parent="." index="0"]
+position = Vector2(0.5, -3.5)
+shape = SubResource("RectangleShape2D_hb6b4")
+
+[node name="Sprite" parent="." index="1"]
+self_modulate = Color(1, 1, 1, 1)
+position = Vector2(1, -2.5)
+texture = ExtResource("2_hb6b4")
+region_rect = Rect2(0, 42, 24, 21)
+
+[node name="Animations" type="AnimationPlayer" parent="." index="2" unique_id=1188983862]
+libraries/ = SubResource("AnimationLibrary_v4g4y")
+autoplay = &"RESET"
+
+[node name="LadderSensorUp" type="Area2D" parent="." index="3" unique_id=411153078 groups=["mobs"]]
+collision_layer = 8
+collision_mask = 4096
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="LadderSensorUp" index="0" unique_id=2009784891]
+position = Vector2(0, -0.6)
+shape = SubResource("RectangleShape2D_v4g4y")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="LadderSensorDown" type="Area2D" parent="." index="4" unique_id=479624175]
+collision_layer = 8
+collision_mask = 4096
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="LadderSensorDown" index="0" unique_id=865851354]
+position = Vector2(0, 0.6)
+shape = SubResource("RectangleShape2D_v4g4y")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="Debug" type="Label" parent="." index="5" unique_id=1010298839]
+offset_right = 48.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 6
+
+[connection signal="area_entered" from="LadderSensorUp" to="." method="_on_ladder_sensor_up_area_entered"]
+[connection signal="area_exited" from="LadderSensorUp" to="." method="_on_ladder_sensor_up_area_exited"]
+[connection signal="area_entered" from="LadderSensorDown" to="." method="_on_ladder_sensor_down_area_entered"]
+[connection signal="area_exited" from="LadderSensorDown" to="." method="_on_ladder_sensor_down_area_exited"]

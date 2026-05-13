@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c8abqi662ctfl"]
+
+[ext_resource type="PackedScene" uid="uid://dd6hrepgwgerg" path="res://scenes/items/item_template.tscn" id="1_kq6xu"]
+[ext_resource type="Script" uid="uid://b1hxnwveul3e0" path="res://scripts/amulet.gd" id="2_bckjf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kq6xu"]
+size = Vector2(8, 10)
+
+[node name="Amulet" unique_id=2071304560 instance=ExtResource("1_kq6xu")]
+script = ExtResource("2_bckjf")
+invincibility_duration = 6.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=1272846617]
+position = Vector2(-3.0559022e-10, -4.5)
+region_rect = Rect2(24, 63, 24, 21)
+
+[node name="Shape" parent="." index="1" unique_id=1638699606]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_kq6xu")
+debug_color = Color(0.9843137, 0, 0.6509804, 0.41960785)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

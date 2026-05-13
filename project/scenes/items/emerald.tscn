@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c0q010582x4ro"]
+
+[ext_resource type="PackedScene" uid="uid://dd6hrepgwgerg" path="res://scenes/items/item_template.tscn" id="1_foghm"]
+[ext_resource type="Script" uid="uid://d0su53gv6opet" path="res://scripts/emerald.gd" id="2_s3k4w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3k4w"]
+size = Vector2(6, 6)
+
+[node name="Emerald" unique_id=1846561708 instance=ExtResource("1_foghm")]
+script = ExtResource("2_s3k4w")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1272846617]
+position = Vector2(0, -5.5)
+region_rect = Rect2(0, 63, 24, 21)
+
+[node name="Shape" parent="." index="1" unique_id=1638699606]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_s3k4w")
+debug_color = Color(0.9843137, 0, 0.6509804, 0.41960785)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ciym8bvpewyar"]
+
+[ext_resource type="TileSet" uid="uid://bcb5cgyfni8qb" path="res://room_tiles_tileset.tres" id="1_2ouet"]
+[ext_resource type="Script" uid="uid://b3clhm4ltdmoe" path="res://scripts/magic_chain.gd" id="1_pfamw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfamw"]
+resource_local_to_scene = true
+size = Vector2(6, 32)
+
+[node name="MagicChain" type="Node2D" unique_id=1061070732 groups=["magic_chain"]]
+script = ExtResource("1_pfamw")
+
+[node name="Area" type="Area2D" parent="." unique_id=735665329]
+visible = false
+collision_layer = 64
+monitoring = false
+
+[node name="Collider" type="CollisionShape2D" parent="Area" unique_id=961260215]
+position = Vector2(4, -16)
+shape = SubResource("RectangleShape2D_pfamw")
+
+[node name="Tilemap" type="TileMapLayer" parent="." unique_id=5873992]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 2, 0, 8, 0, 1, 0, 0, 0, 0, 0, 254, 255, 2, 0, 8, 0, 1, 0, 0, 0, 0, 0, 253, 255, 2, 0, 8, 0, 1, 0, 0, 0, 0, 0, 252, 255, 2, 0, 8, 0, 1, 0, 0, 0)
+tile_set = ExtResource("1_2ouet")

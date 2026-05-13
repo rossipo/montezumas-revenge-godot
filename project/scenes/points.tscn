@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bhhd8erirdx6f"]
+
+[ext_resource type="TileSet" uid="uid://ejapoayxydl0" path="res://tiles_ui.tres" id="1_fug4t"]
+[ext_resource type="Script" uid="uid://chu48q1vuerps" path="res://scripts/points.gd" id="2_7xsqv"]
+
+[node name="Points" type="TileMapLayer" unique_id=208584528]
+tile_map_data = PackedByteArray(0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0)
+tile_set = ExtResource("1_fug4t")
+script = ExtResource("2_7xsqv")

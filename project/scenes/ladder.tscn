@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dp4odjm7rikhb"]
+
+[ext_resource type="Script" uid="uid://cdpd5km0di6n6" path="res://scripts/ladder.gd" id="1_xxwne"]
+[ext_resource type="TileSet" uid="uid://bcb5cgyfni8qb" path="res://room_tiles_tileset.tres" id="2_xb1tl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xb1tl"]
+resource_local_to_scene = true
+size = Vector2(1, 16)
+
+[node name="Ladder" type="Area2D" unique_id=1214292468]
+collision_layer = 4096
+monitoring = false
+script = ExtResource("1_xxwne")
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=97296258]
+position = Vector2(-8, 0)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 2, 0, 2, 0, 1, 0, 0, 0, 1, 0, 1, 0, 2, 0, 3, 0, 1, 0, 0, 0)
+tile_set = ExtResource("2_xb1tl")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=411966643]
+position = Vector2(-3.0559022e-10, 8)
+shape = SubResource("RectangleShape2D_xb1tl")
+debug_color = Color(0.36724585, 0.6191749, 0.11173869, 0.41960785)

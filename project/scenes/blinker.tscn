@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bi3i4wn65nbt4"]
+
+[ext_resource type="Script" uid="uid://kxi48ssn7c2k" path="res://scripts/blinker.gd" id="1_vwcxg"]
+
+[node name="Blinker" type="Node" unique_id=1869290928]
+script = ExtResource("1_vwcxg")
+
+[node name="Timer" type="Timer" parent="." unique_id=979686364]

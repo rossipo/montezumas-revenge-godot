@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dy5msmto65wnr"]
+
+[ext_resource type="Script" uid="uid://bmjd5k3oqfbh4" path="res://scripts/pole.gd" id="1_7x0jh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdbqx"]
+resource_local_to_scene = true
+size = Vector2(2, 32)
+
+[node name="Pole" type="Area2D" unique_id=55800520 node_paths=PackedStringArray("collider")]
+collision_layer = 4096
+monitoring = false
+script = ExtResource("1_7x0jh")
+collider = NodePath("Collider")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=807870043]
+position = Vector2(-3.0559022e-10, 16)
+shape = SubResource("RectangleShape2D_hdbqx")
+debug_color = Color(0, 1, 0, 0.41960785)

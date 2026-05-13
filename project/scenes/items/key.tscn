@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bm4bwbmuq8tu0"]
+
+[ext_resource type="Texture2D" uid="uid://di6kuyxcdac4m" path="res://tiles_mobs_items.png" id="1_fttkb"]
+[ext_resource type="Script" uid="uid://77l4lm6hb8t2" path="res://scripts/key.gd" id="1_yk2u2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fttkb"]
+size = Vector2(6, 10)
+
+[node name="Key" type="Sprite2D"]
+texture = ExtResource("1_fttkb")
+offset = Vector2(0, -4.5)
+region_enabled = true
+region_rect = Rect2(48, 63, 24, 21)
+script = ExtResource("1_yk2u2")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_fttkb")
+debug_color = Color(0.9843137, 0, 0.6509804, 0.41960785)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

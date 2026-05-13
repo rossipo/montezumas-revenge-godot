@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://blm4kl8llihel"]
+
+[ext_resource type="Script" uid="uid://btpqx0kp620de" path="res://scripts/rope.gd" id="1_icxtj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icxtj"]
+resource_local_to_scene = true
+size = Vector2(2, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghbyf"]
+size = Vector2(8, 4)
+
+[node name="Rope" type="Area2D" unique_id=156783441 node_paths=PackedStringArray("collider")]
+collision_layer = 4096
+monitoring = false
+script = ExtResource("1_icxtj")
+collider = NodePath("Collider")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=148403147]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_icxtj")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="TopFloor" type="StaticBody2D" parent="." unique_id=1805857611]
+collision_layer = 6
+
+[node name="Collider" type="CollisionShape2D" parent="TopFloor" unique_id=861562580]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_ghbyf")
+one_way_collision = true

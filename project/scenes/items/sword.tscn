@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://negxwgpmtd41"]
+
+[ext_resource type="Texture2D" uid="uid://di6kuyxcdac4m" path="res://tiles_mobs_items.png" id="1_n355p"]
+[ext_resource type="Script" uid="uid://bpb054oab2c4p" path="res://scripts/sword.gd" id="1_ycbs3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n355p"]
+size = Vector2(6, 12)
+
+[node name="Sword" type="Sprite2D" unique_id=909123267]
+texture = ExtResource("1_n355p")
+offset = Vector2(0, -5.5)
+region_enabled = true
+region_rect = Rect2(120, 63, 24, 21)
+script = ExtResource("1_ycbs3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=451195409]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1125670398]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_n355p")
+debug_color = Color(0.9843137, 0, 0.6509804, 0.41960785)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

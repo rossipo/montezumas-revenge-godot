@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dxakjvc7dlao4"]
+
+[ext_resource type="PackedScene" uid="uid://dqn271erssedt" path="res://scenes/mobs/mob_template.tscn" id="1_kbunw"]
+[ext_resource type="Script" uid="uid://djvjd2303wm80" path="res://scripts/snake.gd" id="2_lvey1"]
+[ext_resource type="Texture2D" uid="uid://di6kuyxcdac4m" path="res://tiles_mobs_items.png" id="3_sayl4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aahsy"]
+size = Vector2(12, 11)
+
+[sub_resource type="Animation" id="Animation_aahsy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 24, 24, 21)]
+}
+
+[sub_resource type="Animation" id="Animation_sayl4"]
+resource_name = "snake"
+length = 0.960002
+loop_mode = 1
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.35999998, 0.48, 0.59999996, 0.71999997, 0.84),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 24, 24, 21), Rect2(24, 24, 24, 21), Rect2(48, 24, 24, 21), Rect2(72, 24, 24, 21), Rect2(96, 24, 24, 21), Rect2(120, 24, 24, 21), Rect2(144, 24, 24, 21), Rect2(168, 24, 24, 21)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aahsy"]
+_data = {
+&"RESET": SubResource("Animation_aahsy"),
+&"snake": SubResource("Animation_sayl4")
+}
+
+[node name="Snake" unique_id=395958691 instance=ExtResource("1_kbunw")]
+script = ExtResource("2_lvey1")
+flip_h = false
+default_modulation = Color(0.59607846, 0.8980392, 0.31764707, 1)
+
+[node name="Shape" parent="." index="0" unique_id=1855919416]
+visible = false
+shape = SubResource("RectangleShape2D_aahsy")
+
+[node name="Sprite" parent="." index="1" unique_id=1700893444]
+self_modulate = Color(0.59607846, 0.8980392, 0.31764707, 1)
+position = Vector2(0, -2.5)
+texture = ExtResource("3_sayl4")
+region_rect = Rect2(0, 24, 24, 21)
+
+[node name="Animations" type="AnimationPlayer" parent="." index="2" unique_id=166499098]
+root_node = NodePath("../Shape")
+libraries/ = SubResource("AnimationLibrary_aahsy")
+autoplay = &"snake"

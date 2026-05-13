@@ -1,0 +1,516 @@
+[gd_scene format=3 uid="uid://bhje5evcn1001"]
+
+[ext_resource type="Texture2D" uid="uid://bfk0rhvnh6y52" path="res://tiles_player.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dwryh5a3v4yvt" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://ctnynt1cm4elg" path="res://scripts/player_animations.gd" id="3_qhqgy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 42, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 0, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 42, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(24, 21, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(48, 21, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 21, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(24, 42, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(96, 21, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(72, 21, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 0, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(24, 0, 24, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(48, 0, 24, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sh265"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}],
+"loop": true,
+"name": &"on_ladder",
+"speed": 12.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}],
+"loop": false,
+"name": &"on_ladder_top",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}],
+"loop": false,
+"name": &"on_pole",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}],
+"loop": true,
+"name": &"on_rope",
+"speed": 12.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.5
+}]
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(24, 63, 24, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3.0559022e-10, -10.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "death_by_chain"
+length = 0.580002
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.19999999, 0.24, 0.28, 0.32, 0.35999998, 0.39999998, 0.44, 0.48, 0.52, 0.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3.0559022e-10, -10.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:flip_h")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.19999999, 0.32, 0.44, 0.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [false, true, false, true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:scale")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "death_by_falling"
+length = 1.2400019
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.23979788, 0.32059932, 0.3987943, 0.48046458, 0.5603972, 0.64076424, 0.719828, 0.80019504, 0.8809965, 0.96136355, 1.042165, 1.1212288, 1.2011614),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21), Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21), Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21), Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21), Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21), Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21), Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21), Rect2(48, 42, 24, 21), Rect2(72, 42, 24, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3.0559022e-10, -10.5)]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "dead_by_fire"
+length = 1.24
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(96, 42, 24, 21), Rect2(120, 42, 24, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.04, 1.24),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(12, 0), Vector2(4, -8), Vector2(-4, -16), Vector2(-4, -76)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "death_by_chain"
+length = 0.580002
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.19999999, 0.24, 0.28, 0.32, 0.35999998, 0.39999998, 0.44, 0.48, 0.52, 0.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21), Rect2(24, 63, 24, 21), Rect2(48, 63, 24, 21), Rect2(0, 63, 24, 21)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3.0559022e-10, -10.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:flip_h")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.19999999, 0.32, 0.44, 0.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [false, true, false, true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:scale")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tuyoq"]
+_data = {
+&"RESET": SubResource("Animation_qlg0r"),
+&"dead_by_chain": SubResource("Animation_dqkch"),
+&"dead_by_falling": SubResource("Animation_tuyoq"),
+&"dead_by_fire": SubResource("Animation_fjrip"),
+&"dead_by_mob": SubResource("Animation_smehm")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
+size = Vector2(2, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(10, 13.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjrip"]
+size = Vector2(9, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ur7pv"]
+size = Vector2(4, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smehm"]
+size = Vector2(10, 0.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(1, 0.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+resource_local_to_scene = true
+size = Vector2(6, 12)
+
+[node name="Player" type="CharacterBody2D" unique_id=495753999 node_paths=PackedStringArray("debug_message")]
+visible = false
+collision_mask = 50
+platform_on_leave = 2
+script = ExtResource("1_g2els")
+debug_message = NodePath("")
+dir = -0.999999999672317
+metadata/_edit_group_ = true
+
+[node name="Alive" type="Node2D" parent="." unique_id=1250364497]
+
+[node name="Animations" type="AnimatedSprite2D" parent="Alive" unique_id=101276068 node_paths=PackedStringArray("player")]
+position = Vector2(0, -10.5)
+sprite_frames = SubResource("SpriteFrames_sh265")
+animation = &"walk"
+script = ExtResource("3_qhqgy")
+player = NodePath("../..")
+
+[node name="Dead" type="Node2D" parent="." unique_id=699119061]
+visible = false
+
+[node name="DeathAnimationPlayer" type="AnimationPlayer" parent="Dead" unique_id=46660665]
+libraries/ = SubResource("AnimationLibrary_tuyoq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dead" unique_id=298716032]
+position = Vector2(-3.0559022e-10, -10.5)
+texture = ExtResource("1_4flbx")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(24, 63, 24, 21)
+
+[node name="ChainDetector" type="Area2D" parent="." unique_id=1865879697]
+visible = false
+collision_mask = 64
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="ChainDetector" unique_id=2011221455]
+position = Vector2(3.0559022e-10, -6)
+shape = SubResource("RectangleShape2D_qlg0r")
+
+[node name="MobDetector" type="Area2D" parent="." unique_id=814342300]
+visible = false
+collision_mask = 8
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="MobDetector" unique_id=1990844539]
+position = Vector2(1.5, -9.25)
+shape = SubResource("RectangleShape2D_dqkch")
+debug_color = Color(0.37254903, 0.8862745, 0, 0.41960785)
+
+[node name="ItemDetector" type="Area2D" parent="." unique_id=1927859659]
+visible = false
+collision_mask = 256
+
+[node name="Shape" type="CollisionShape2D" parent="ItemDetector" unique_id=296234344]
+position = Vector2(0.5, -8.5)
+shape = SubResource("RectangleShape2D_fjrip")
+debug_color = Color(0.9843137, 0, 0.6509804, 0.41960785)
+
+[node name="FireDetector" type="Area2D" parent="." unique_id=1661749109]
+visible = false
+collision_mask = 128
+monitorable = false
+
+[node name="Collider" type="CollisionShape2D" parent="FireDetector" unique_id=1385691116]
+position = Vector2(3.0559022e-10, -10)
+shape = SubResource("RectangleShape2D_ur7pv")
+debug_color = Color(0.9899301, 0, 0.2901275, 0.41960785)
+
+[node name="ClimbingDetectorUp" type="Area2D" parent="." unique_id=1607900229]
+visible = false
+collision_mask = 4096
+
+[node name="Up" type="CollisionShape2D" parent="ClimbingDetectorUp" unique_id=53261957]
+position = Vector2(-3.0559022e-10, -1)
+shape = SubResource("RectangleShape2D_smehm")
+debug_color = Color(0.47285616, 0.47605538, 0.8802151, 0.41960785)
+
+[node name="ClimbingDetectorDown" type="Area2D" parent="." unique_id=552094648]
+visible = false
+collision_mask = 4096
+
+[node name="Down" type="CollisionShape2D" parent="ClimbingDetectorDown" unique_id=2092056861]
+position = Vector2(-3.0559022e-10, 1)
+shape = SubResource("RectangleShape2D_smehm")
+debug_color = Color(0.57527924, 0.58635074, 0.92231184, 0.41960785)
+
+[node name="FloorDetector" type="Area2D" parent="." unique_id=470598504]
+visible = false
+position = Vector2(-3.0559022e-10, 3)
+collision_layer = 0
+collision_mask = 6
+
+[node name="Shape" type="CollisionShape2D" parent="FloorDetector" unique_id=1036810423]
+shape = SubResource("RectangleShape2D_qhqgy")
+debug_color = Color(0.78039217, 0.43529412, 0, 0.41960785)
+
+[node name="WallCollider" type="CollisionShape2D" parent="." unique_id=686037536]
+visible = false
+position = Vector2(6, -6)
+shape = SubResource("RectangleShape2D_g2els")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[connection signal="animation_finished" from="Dead/DeathAnimationPlayer" to="." method="_on_death_animation_finished"]
+[connection signal="area_entered" from="ChainDetector" to="." method="_on_chain_detector_area_entered"]
+[connection signal="body_entered" from="MobDetector" to="." method="_on_mob_detector_body_entered"]
+[connection signal="area_entered" from="FireDetector" to="." method="_on_fire_detector_area_entered"]
+[connection signal="area_entered" from="ClimbingDetectorUp" to="." method="_on_climbing_detector_up_area_entered"]
+[connection signal="area_exited" from="ClimbingDetectorUp" to="." method="_on_climbing_detector_up_area_exited"]
+[connection signal="area_entered" from="ClimbingDetectorDown" to="." method="_on_climbing_detector_down_area_entered"]
+[connection signal="area_exited" from="ClimbingDetectorDown" to="." method="_on_climbing_detector_down_area_exited"]
+[connection signal="body_shape_entered" from="FloorDetector" to="." method="_on_floor_detector_body_shape_entered"]
+[connection signal="body_shape_exited" from="FloorDetector" to="." method="_on_floor_detector_body_shape_exited"]

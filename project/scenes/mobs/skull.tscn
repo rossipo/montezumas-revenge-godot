@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c5t5qibqxkg0t"]
+
+[ext_resource type="PackedScene" uid="uid://dqn271erssedt" path="res://scenes/mobs/mob_template.tscn" id="1_miw2u"]
+[ext_resource type="Script" uid="uid://cfhci7vdjh5s6" path="res://scripts/skull.gd" id="2_dwnkk"]
+[ext_resource type="Texture2D" uid="uid://di6kuyxcdac4m" path="res://tiles_mobs_items.png" id="3_tsf4l"]
+[ext_resource type="Animation" uid="uid://bbthlhkatlu88" path="res://animations/roll.res" id="4_66no6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66no6"]
+resource_local_to_scene = true
+size = Vector2(14, 9)
+
+[sub_resource type="Animation" id="Animation_66no6"]
+length = 0.001
+step = 0.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Shape:shape:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14, 9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shape:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dlll4"]
+_data = {
+&"RESET": SubResource("Animation_66no6")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hvf31"]
+_data = {
+&"roll": ExtResource("4_66no6")
+}
+
+[node name="Skull" unique_id=1938934734 instance=ExtResource("1_miw2u")]
+z_index = 10
+z_as_relative = false
+script = ExtResource("2_dwnkk")
+is_jumping = false
+initial_anim_pos = 0.0
+initial_dir = 1.0
+speed_x = 50.0
+jump_pattern = 0
+
+[node name="Shape" parent="." index="0" unique_id=1855919416]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_66no6")
+
+[node name="Sprite" parent="." index="1" unique_id=1700893444]
+self_modulate = Color(1, 1, 1, 1)
+texture = ExtResource("3_tsf4l")
+region_rect = Rect2(48, 0, 24, 21)
+
+[node name="Animations" type="AnimationPlayer" parent="." index="2" unique_id=1691897562]
+libraries/ = SubResource("AnimationLibrary_dlll4")
+libraries/skull = SubResource("AnimationLibrary_hvf31")
+autoplay = &"skull/roll"
